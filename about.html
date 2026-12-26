@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About – Ritu Kumari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+body{background:#dfddd5;min-height:100vh;display:flex;flex-direction:column}
+header.top{position:absolute;inset:0 0 auto;z-index:2}
+.ab{flex:1;display:flex;flex-direction:column;--w:min(1026px,calc(100% - 198px));padding-bottom:72px}
+.ab .ph{display:block;width:277px;height:416px;object-fit:cover;margin-left:calc(100% - 24px - var(--w))}
+.ab .cols{width:var(--w);margin:23px 24px 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.ab h2{font:600 24px/28px var(--sans);letter-spacing:-.03em;margin:0 0 16px}
+.ab p{font:400 14px/18px var(--sans);letter-spacing:-.02em;margin:0}
+.ab p+p{margin-top:8px}
+.git{font:600 24px/28px var(--sans);letter-spacing:-.03em;margin:0;padding:0 28px}
+.foot{background:transparent;padding-top:2px}
+@media (max-width:760px){
+  header.top{position:static}
+  .ab{padding:8px 24px 64px}
+  .ab .ph{margin:0;width:min(277px,100%);height:auto;aspect-ratio:277/416}
+  .ab .cols{width:auto;margin:40px 0 0;grid-template-columns:minmax(0,1fr);gap:40px}
+  .git{padding:0 24px}
+}
+</style>
+<link rel="stylesheet" href="mobile.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+<body>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html">Ritu Kumari</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="playground.html">Playground</a></li>
+      <li><a class="cur" aria-current="page" href="about.html">[About]</a></li>
+    </ul>
+    <a class="ico" href="https://drive.google.com/uc?export=download&amp;id=17Qi-di-htL05UHW5CUrBQPpJA2V8QcZI" target="_blank" rel="noopener"><img src="assets/icon-download.svg" alt="" width="16" height="16">Resume</a>
+  </nav>
+</header>
+
+<main class="ab">
+  <img class="ph" src="assets/about/me.webp" width="554" height="832" alt="Ritu Kumari standing under bougainvillea in a whitewashed street">
+  <div class="cols">
+    <section>
+      <h2>About me</h2>
+      <p>I’m Ritu Kumari, a Senior Visual Product Designer based in Berlin. My background in graphic design shapes how I approach products. I care about what people notice first, what they understand at a glance and how an interaction feels. I like working out those details myself, then giving other designers a clear direction they can build on.</p>
+      <p>Outside of work, I love photography and fashion. I also enjoy calligraphy and making art.</p>
+    </section>
+    <section>
+      <h2>Background</h2>
+      <p>I studied graphic design at the National Institute of Design in Ahmedabad and began my career at Struckby in Delhi. At Itu Chaudhuri Design, I worked across brand identities, websites and editorial design, including newspaper layouts for <i>The Times of India</i>. As a senior designer and later a design manager, I guided the creative direction of projects and mentored other designers.</p>
+      <p>In 2023, I moved from India to Berlin to join Babbel as a Visual Product Designer.</p>
+    </section>
+    <section>
+      <h2>My work today</h2>
+      <p>At Babbel, I helped bring the new brand identity into the product and created its first motion framework.</p>
+      <p>More recently, I’ve worked on AI projects. For the Seamless Learning Plan, I designed an AI system that selects and generates the right kind of image for each exercise across thousands of lessons. For Babbel Speak, I shaped the visuals and motion that help learners feel at ease taking turns with an AI conversation partner.</p>
+    </section>
+  </div>
+</main>
+
+<h2 class="git">Get in touch</h2>
+<footer class="nav foot">
+  <ul>
+    <li><a class="ico" href="mailto:ritukumari.design@gmail.com"><img src="assets/icon-mail.svg" alt="" width="16" height="16">ritukumari.design@gmail.com</a></li>
+    <li><a class="ico" href="https://www.linkedin.com/in/ritukumarii" target="_blank" rel="noopener"><img src="assets/icon-link.svg" alt="" width="16" height="16">LinkedIn</a></li>
+  </ul>
+  <ul>
+    <li><span class="ico"><img src="assets/icon-globe.svg" alt="" width="16" height="16">Berlin, Germany</span></li>
+    <li>2016—2026</li>
+  </ul>
+</footer>
+<script src="mobile.js"></script>
+</body>
+</html>

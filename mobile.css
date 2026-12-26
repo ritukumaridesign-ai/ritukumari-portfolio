@@ -1,0 +1,36 @@
+/* ---------- Mobile (≤760px) ---------- */
+.mbar,header .nav .mres{display:none}
+header .nav .lbl{cursor:default;user-select:none}
+@media (max-width:760px){
+  /* compact top bar: name + Menu */
+
+  header .nav>ul,header .nav>a.ico{display:none}
+  header .nav{align-items:center}
+  .mbar{display:flex;justify-content:space-between;align-items:center;width:100%;position:relative;z-index:31}
+  .mbar a{font-weight:600}
+  .mbtn{font:inherit;color:inherit;background:none;border:0;padding:8px 0 8px 16px;margin:-8px 0;cursor:pointer;display:flex;align-items:center;gap:8px}
+  .mbtn i{display:block;width:18px;height:8px;position:relative}
+  .mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .25s ease,top .25s ease}
+  .mbtn i::before{top:0}.mbtn i::after{top:6.5px}
+  body.mopen .mbtn i::before{top:3.25px;transform:rotate(45deg)}
+  body.mopen .mbtn i::after{top:3.25px;transform:rotate(-45deg)}
+  /* full-screen menu */
+  body.mopen{overflow:hidden}
+  body.mopen header .nav>ul{display:flex;flex-direction:column;gap:6px;position:fixed;inset:0;z-index:30;overflow:auto;
+    background:var(--paper,#f6f4ef);color:#000;padding:84px 24px 32px;font-size:32px;line-height:1.1;letter-spacing:-.04em}
+  body.mopen header .nav>ul>li:first-child{display:none}
+  body.mopen header .nav .sub{font-size:18px;line-height:1.35;letter-spacing:-.01em;padding:10px 0 18px}
+  body.mopen header .nav .sub a{display:block;padding:6px 0;border-top:1px solid rgba(0,0,0,.12)}
+  body.mopen header .nav .sub li:last-child a{border-bottom:1px solid rgba(0,0,0,.12)}
+  body.mopen header .nav .mres{display:block;margin-top:auto;font-size:18px;letter-spacing:-.01em;padding-top:32px}
+  body.mopen header .nav .mres a{display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:3px}
+  /* never crop images or videos: scale down, keep ratio */
+  img,video{max-width:100%}
+  .full,.hero img,.card img,.case .img img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
+  .hero video,video.full,.case .img video,.trio video{height:auto!important;object-fit:contain!important}
+  .case .img{aspect-ratio:auto!important;height:auto!important}
+  /* archive: keep each piece's designed orientation (portrait stays portrait, landscape stays landscape) */
+  .item .pic{width:100%!important;height:auto!important;flex:none!important;aspect-ratio:617/809!important}
+  .item .pic.tall{aspect-ratio:617/917!important}
+  .item .pic.wide{aspect-ratio:831/558!important}
+}
