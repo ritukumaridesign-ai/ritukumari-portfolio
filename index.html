@@ -55,6 +55,7 @@ img,video{display:block}
 .item .pic{flex:none;width:617px;aspect-ratio:617/809;overflow:hidden;background:#151515}
 .item .pic.tall{aspect-ratio:617/917}
 .item .pic.wide{flex:1;width:auto;aspect-ratio:auto;height:558px}
+a.pic{display:block}
 .item .pic img,.item .pic video{width:100%;height:100%;object-fit:cover}
 .item .t{display:grid;gap:12px;justify-items:start}
 .item.rev .t{width:394px;flex:none;justify-items:end;text-align:right}
@@ -185,14 +186,17 @@ img,video{display:block}
     ? `<video src="${a.video}" poster="${a.poster}" autoplay muted loop playsinline style="object-position:${a.pos}"></video>`
     : a.img ? `<img src="${a.img}" alt="${a.t.replace(/<br>/g,' ')}" loading="lazy" style="object-position:${a.pos || '50% 50%'}">` : '';
   const title = a => `<h3>${a.url ? `<a href="${a.url}"${/^https?:/.test(a.url) ? ' target="_blank" rel="noopener"' : ''}>${a.t}</a>` : a.t}</h3>`;
+  const pic = (a, cls) => a.url
+    ? `<a class="${cls}" href="${a.url}"${/^https?:/.test(a.url) ? ' target="_blank" rel="noopener"' : ''} aria-label="${a.t.replace(/<br>/g,' ')}" tabindex="-1">${media(a)}</a>`
+    : `<div class="${cls}">${media(a)}</div>`;
   const cat = a => a.c ? `<span class="cat">${a.c}</span>` : '';
   document.getElementById('playground').innerHTML = arch.map(a => a.rev ? `
     <article class="item rev" id="a-${a.id}">
       <div class="t"><span class="num">${a.n}</span><div class="row">${cat(a)}${title(a)}</div></div>
-      <div class="pic wide">${media(a)}</div>
+      ${pic(a, 'pic wide')}
     </article>` : `
     <article class="item" id="a-${a.id}">
-      <div class="pic${a.tall ? ' tall' : ''}">${media(a)}</div>
+      ${pic(a, 'pic' + (a.tall ? ' tall' : ''))}
       <div class="t"><span class="num">${a.n}</span><div class="row">${title(a)}${cat(a)}</div></div>
     </article>`).join('');
 
