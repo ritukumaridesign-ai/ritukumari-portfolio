@@ -1,3 +1,4 @@
+document.querySelectorAll('.nav .tg').forEach(b=>b.addEventListener('click',()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
 (()=>{const nav=document.querySelector('header .nav');if(!nav)return;
 const ul=nav.querySelector(':scope>ul'),res=nav.querySelector(':scope>a.ico'),home=ul.querySelector('li a');
 const bar=document.createElement('div');bar.className='mbar';
