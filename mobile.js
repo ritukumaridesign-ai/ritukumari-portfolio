@@ -1,4 +1,5 @@
-document.querySelectorAll('.nav .tg').forEach(b=>b.addEventListener('click',()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
+document.querySelectorAll('.nav .tg').forEach(b=>b.addEventListener('click',()=>{const g=b.parentElement,o=!g.classList.contains('open');
+ g.parentElement.querySelectorAll(':scope>.g').forEach(x=>{const on=x===g&&o;x.classList.toggle('open',on);x.querySelector('.tg').setAttribute('aria-expanded',on)})}));
 (()=>{const nav=document.querySelector('header .nav');if(!nav)return;
 const ul=nav.querySelector(':scope>ul'),res=nav.querySelector(':scope>a.ico'),home=ul.querySelector('li a');
 const bar=document.createElement('div');bar.className='mbar';

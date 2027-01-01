@@ -8,8 +8,12 @@ header .nav .lbl{cursor:default;user-select:none}
 .nav .tg[aria-expanded="true"]::before{content:"\2212\00a0"}
 .nav .tg:hover{text-decoration:underline;text-underline-offset:3px}
 .nav .tg:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
-.nav .g>.sub{padding:0 0 4px 14px}
-.nav .g:not(.open)>.sub{display:none}
+.nav .g{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows .28s ease}
+.nav .g.open{grid-template-rows:auto 1fr}
+.nav .g>.sub{padding:0 0 0 14px;min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .28s}
+.nav .g.open>.sub{visibility:visible;transition:visibility 0s}
+.nav .g>.sub>li:last-child{padding-bottom:4px}
+@media (prefers-reduced-motion:reduce){.nav .g,.nav .g>.sub{transition:none}}
 @media (max-width:760px){
   /* compact top bar: name + Menu */
 
@@ -34,7 +38,8 @@ header .nav .lbl{cursor:default;user-select:none}
   body.mopen header .nav .grp{font-size:18px;line-height:1.35;letter-spacing:-.01em;padding:10px 0 18px}
   body.mopen header .nav .tg{display:block;width:100%;padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
   body.mopen header .nav .g:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-  body.mopen header .nav .g>.sub{padding:0 0 8px 18px}
+  body.mopen header .nav .g>.sub{padding:0 0 0 18px}
+  body.mopen header .nav .g>.sub>li:last-child{padding-bottom:8px}
   body.mopen header .nav .g .sub a{border:0;padding:5px 0}
   body.mopen header .nav .g .sub li:last-child a{border:0}
   body.mopen header .nav .mres{display:block;margin-top:auto;font-size:18px;letter-spacing:-.01em;padding-top:32px}
